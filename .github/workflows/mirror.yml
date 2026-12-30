@@ -31,6 +31,14 @@ on:
         description: 'Alpine version (e.g. 3.21)'
         required: true
         default: '3.21'
+      kvrocks_version:
+        description: 'Kvrocks version'
+        required: true
+        default: '2.16.0'
+      nats_version:
+        description: 'NATS version'
+        required: true
+        default: '2.14.2'
 
 jobs:
   mirror:
@@ -51,6 +59,8 @@ jobs:
           - full: "valkey/valkey:${{ github.event.inputs.valkey_version }}"
           - full: "infiniflow/infinity:${{ github.event.inputs.infinity_version }}"
           - full: "alpine:${{ github.event.inputs.alpine_version }}"
+          - full: "apache/kvrocks:${{ github.event.inputs.kvrocks_version }}"
+          - full: "nats:${{ github.event.inputs.nats_version }}"
 
     steps:
       - name: Pull image
